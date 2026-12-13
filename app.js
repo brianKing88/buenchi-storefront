@@ -136,13 +136,30 @@ document.getElementById("bazi-form").addEventListener("submit", async (e) => {
   resultEl.hidden = true
   resultEl.className = "form-result"
 
+  const fullName = String(formData.get("name") || "").trim()
+  const nameParts = fullName.split(/\s+/)
+  const firstName = nameParts[0] || fullName
+  const lastName = nameParts.slice(1).join(" ") || "-"
+
   const metadata = {
-    customer_name: formData.get("name"),
-    whatsapp: formData.get("whatsapp"),
+    customer_name: fullName,
+    whatsapp: String(formData.get("whatsapp") || "").trim(),
     birth_date: formData.get("birthDate"),
-    birth_time: formData.get("birthTime"),
-    birth_city: formData.get("birthCity"),
+    birth_time: String(formData.get("birthTime") || "").trim(),
+    birth_city: String(formData.get("birthCity") || "").trim(),
     gender: formData.get("gender"),
+  }
+
+  const shippingAddress = {
+    first_name: firstName,
+    last_name: lastName,
+    address_1: String(formData.get("street") || "").trim(),
+    address_2: `Col. ${String(formData.get("colonia") || "").trim()}`,
+    city: String(formData.get("shipCity") || "").trim(),
+    province: String(formData.get("shipState") || "").trim(),
+    postal_code: String(formData.get("postalCode") || "").trim(),
+    country_code: "mx",
+    phone: metadata.whatsapp,
   }
 
   try {
@@ -151,6 +168,8 @@ document.getElementById("bazi-form").addEventListener("submit", async (e) => {
       headers,
       body: JSON.stringify({
         region_id: activeRegionId,
+        email: String(formData.get("email") || "").trim(),
+        shipping_address: shippingAddress,
         metadata,
       }),
     })
@@ -171,11 +190,24 @@ document.getElementById("bazi-form").addEventListener("submit", async (e) => {
     )
     if (!itemRes.ok) throw new Error(`Error al agregar paquete (${itemRes.status})`)
 
+    const selectedPkg = catalogVariants.find((v) => v.variantId === variantId)
+    const waText = encodeURIComponent(
+      `Hola BuenChi, acabo de registrar mi pedido:\n` +
+        `• Carrito: ${cart.id}\n` +
+        `• Paquete: ${selectedPkg?.title || ""} (${formatMXN(selectedPkg?.amount)})\n` +
+        `• Nombre: ${fullName}\n` +
+        `• Nacimiento: ${metadata.birth_date} ${metadata.birth_time} (${metadata.birth_city})\n` +
+        `• Envío: ${shippingAddress.address_1}, ${shippingAddress.address_2}, CP ${shippingAddress.postal_code}, ${shippingAddress.city}, ${shippingAddress.province}`
+    )
+
     resultEl.hidden = false
     resultEl.innerHTML = `
-      <strong>¡Datos guardados en Medusa!</strong><br />
+      <strong>¡Pedido y dirección guardados en Medusa!</strong><br />
       ID de carrito: <code>${cart.id}</code><br />
-      Siguiente paso: conectar tu pasarela de pago (PayPal / Mercado Pago) para finalizar el cobro.
+      Envío a: ${shippingAddress.address_1}, ${shippingAddress.address_2}, CP ${shippingAddress.postal_code}<br /><br />
+      <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm-outline">
+        Confirmar por WhatsApp ahora
+      </a>
     `
   } catch (err) {
     resultEl.hidden = false
@@ -183,7 +215,7 @@ document.getElementById("bazi-form").addEventListener("submit", async (e) => {
     resultEl.textContent = `No se pudo guardar el pedido: ${err.message}`
   } finally {
     btn.disabled = false
-    btn.textContent = "Crear carrito y guardar mis datos"
+    btn.textContent = "Confirmar pedido y guardar mis datos"
   }
 })
 

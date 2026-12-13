@@ -19,7 +19,8 @@
       </a>
       <nav class="nav-links">
         <a href="#productos">Colección</a>
-        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#como-funciona">Proceso</a>
+        <a href="#faq">FAQ</a>
         <a href="#pedido" class="btn btn-sm">Personalizar</a>
       </nav>
     </div>
@@ -52,7 +53,7 @@
             <li><strong>Elemento Maestro:</strong> Tu estilo natural de decisión y energía vital.</li>
             <li><strong>Balance de 5 Elementos:</strong> Qué te impulsa y qué necesitas armonizar.</li>
             <li><strong>Ciclos y Nodos Clave:</strong> Ventanas favorables para trabajo, vínculos y foco.</li>
-            <li><strong>Tu Cristal Afin:</strong> Recomendación personalizada según tu carta.</li>
+            <li><strong>Tu Cristal Afín:</strong> Recomendación personalizada según tu carta.</li>
           </ul>
         </div>
       </div>
@@ -94,7 +95,7 @@
           <article class="step-card">
             <span class="step-num">03</span>
             <h3>Recibes tu PDF y tu pulsera</h3>
-            <p>Te enviamos tu reporte en español claro y preparamos el envío de tu pulsera de cristal.</p>
+            <p>Te enviamos tu reporte en español claro y preparamos el envío de tu pulsera de cristal a tu domicilio.</p>
           </article>
         </div>
       </div>
@@ -104,13 +105,26 @@
       <div class="container order-layout">
         <div class="order-info">
           <span class="eyebrow">Paso final</span>
-          <h2>Datos para tu carta BaZi</h2>
+          <h2>Datos para tu carta y envío en México</h2>
           <p>
             No usamos horóscopos genéricos. Para calcular tu carta necesitamos tu fecha y ciudad de nacimiento.
-            Si no recuerdas la hora exacta, puedes indicar un rango aproximado.
+            Si no recuerdas la hora exacta, puedes escribir <em>"No sé"</em> o un rango aproximado.
           </p>
           <div id="selected-summary" class="selected-summary">
             Selecciona un paquete arriba o elige uno aquí abajo para iniciar tu pedido.
+          </div>
+          <div class="whatsapp-box">
+            <strong>¿Prefieres atención directa?</strong>
+            <p>Nuestro equipo en México te atiende por WhatsApp para resolver dudas antes de ordenar.</p>
+            <a
+              id="whatsapp-direct-link"
+              href="https://wa.me/?text=Hola%20BuenChi%2C%20quiero%20informaci%C3%B3n%20sobre%20mi%20lectura%20BaZi%20y%20pulsera."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-sm-outline"
+            >
+              Hablar por WhatsApp
+            </a>
           </div>
         </div>
 
@@ -122,14 +136,30 @@
             </select>
           </div>
 
+          <h3 class="form-section-title">1. Datos personales y carta BaZi</h3>
+
           <div class="form-row">
             <div class="form-group">
-              <label for="customer-name">Tu nombre</label>
+              <label for="customer-name">Nombre completo</label>
               <input id="customer-name" name="name" type="text" placeholder="Ej. Sofía Ramírez" required />
             </div>
             <div class="form-group">
+              <label for="customer-email">Correo electrónico</label>
+              <input id="customer-email" name="email" type="email" placeholder="sofia@ejemplo.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
               <label for="whatsapp">WhatsApp (10 dígitos México)</label>
               <input id="whatsapp" name="whatsapp" type="tel" placeholder="Ej. 55 1234 5678" required />
+            </div>
+            <div class="form-group">
+              <label for="gender">Género (ciclos BaZi)</label>
+              <select id="gender" name="gender" required>
+                <option value="female">Mujer</option>
+                <option value="male">Hombre</option>
+              </select>
             </div>
           </div>
 
@@ -140,30 +170,72 @@
             </div>
             <div class="form-group">
               <label for="birth-time">Hora de nacimiento</label>
-              <input id="birth-time" name="birthTime" type="text" placeholder="Ej. 14:30 o 'Mañana / No sé'" required />
+              <input id="birth-time" name="birthTime" type="text" placeholder="Ej. 14:30 o 'No sé'" required />
             </div>
           </div>
 
+          <div class="form-group">
+            <label for="birth-city">Ciudad y estado de nacimiento</label>
+            <input id="birth-city" name="birthCity" type="text" placeholder="Ej. Guadalajara, Jalisco" required />
+          </div>
+
+          <h3 class="form-section-title">2. Dirección de envío en México</h3>
+
           <div class="form-row">
             <div class="form-group">
-              <label for="birth-city">Ciudad y estado de nacimiento</label>
-              <input id="birth-city" name="birthCity" type="text" placeholder="Ej. Ciudad de México, CDMX" required />
+              <label for="ship-street">Calle y número (ext. / int.)</label>
+              <input id="ship-street" name="street" type="text" placeholder="Ej. Av. Reforma 222, Int. 4B" required />
             </div>
             <div class="form-group">
-              <label for="gender">Género (para ciclos de suerte BaZi)</label>
-              <select id="gender" name="gender" required>
-                <option value="female">Mujer</option>
-                <option value="male">Hombre</option>
-              </select>
+              <label for="ship-colonia">Colonia</label>
+              <input id="ship-colonia" name="colonia" type="text" placeholder="Ej. Juárez" required />
+            </div>
+          </div>
+
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label for="ship-cp">Código Postal</label>
+              <input id="ship-cp" name="postalCode" type="text" pattern="[0-9]{5}" maxlength="5" placeholder="06600" required />
+            </div>
+            <div class="form-group">
+              <label for="ship-city">Ciudad / Alcaldía</label>
+              <input id="ship-city" name="shipCity" type="text" placeholder="Cuauhtémoc" required />
+            </div>
+            <div class="form-group">
+              <label for="ship-state">Estado</label>
+              <input id="ship-state" name="shipState" type="text" placeholder="CDMX" required />
             </div>
           </div>
 
           <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
-            Crear carrito y guardar mis datos
+            Confirmar pedido y guardar mis datos
           </button>
 
           <div id="form-result" class="form-result" hidden></div>
         </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dudas frecuentes</span>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Qué es una lectura BaZi y en qué se diferencia de un horóscopo?</summary>
+            <p>El BaZi (Cuatro Pilares del Destino) usa tu año, mes, día y hora solar real en tu ciudad de nacimiento para mapear tu balance de cinco elementos. No es predicción fatalista: es una guía práctica de autoconocimiento.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué pasa si no sé mi hora exacta de nacimiento?</summary>
+            <p>No hay problema. Puedes escribir "No sé" y calcularemos tus tres pilares principales (Año, Mes y Día) sin inventar datos, enfocando tu reporte y elección de cristal en esa base.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo recibo mi reporte PDF y cuánto tarda el envío de la pulsera?</summary>
+            <p>Tu reporte PDF en español se envía directamente a tu WhatsApp o correo electrónico tras revisar tu carta. Tu pulsera de cristal se envía por paquetería a todo México (tiempo estimado 7 a 14 días según tu localidad).</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
