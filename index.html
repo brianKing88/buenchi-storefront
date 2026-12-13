@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuenChi · Lectura BaZi Personalizada + Pulsera de Cristal</title>
+  <meta name="description" content="Descubre tu mapa energético BaZi (Cuatro Pilares) con una lectura personalizada en PDF y tu pulsera de cristal natural diseñada para tu equilibrio. Envíos en México." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">BuenChi</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#productos">Colección</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#pedido" class="btn btn-sm">Personalizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">México · Autoconocimiento &amp; Cristales</span>
+          <h1>Tu mapa energético BaZi, traducido en claridad diaria y cristal natural.</h1>
+          <p class="hero-sub">
+            Calculamos tus Cuatro Pilares con hora solar real para identificar tus fortalezas,
+            retos y ciclos clave—acompañado de una pulsera de cristal elegida según tu balance de elementos.
+          </p>
+          <div class="hero-actions">
+            <a href="#productos" class="btn btn-primary">Ver colección en MXN</a>
+            <a href="#como-funciona" class="btn btn-ghost">¿Qué incluye tu lectura?</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Lectura PDF en español</span>
+            <span>✓ Cálculo astronómico exacto</span>
+            <span>✓ Envío a todo México</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-badge">Muestra de Lectura BaZi</div>
+          <h3>¿Qué revela tu carta?</h3>
+          <ul class="pillar-list">
+            <li><strong>Elemento Maestro:</strong> Tu estilo natural de decisión y energía vital.</li>
+            <li><strong>Balance de 5 Elementos:</strong> Qué te impulsa y qué necesitas armonizar.</li>
+            <li><strong>Ciclos y Nodos Clave:</strong> Ventanas favorables para trabajo, vínculos y foco.</li>
+            <li><strong>Tu Cristal Afin:</strong> Recomendación personalizada según tu carta.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Catálogo en vivo</span>
+          <h2>Elige tu paquete BuenChi</h2>
+          <p>Precios en Pesos Mexicanos (MXN). Cada pedido incluye cálculo individual y revisión humana.</p>
+        </div>
+
+        <div id="api-status" class="api-status" aria-live="polite">
+          Cargando catálogo desde api.buenchi.mx…
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Proceso transparente</span>
+          <h2>De tus datos de nacimiento a tu lectura y pulsera</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Eliges tu paquete</h3>
+            <p>Selecciona la lectura + pulsera que mejor se adapte a lo que buscas explorar.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Calculamos tu hora solar real</h3>
+            <p>Ajustamos tu fecha, hora y ciudad de nacimiento en México para trazar tus Cuatro Pilares con precisión.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Recibes tu PDF y tu pulsera</h3>
+            <p>Te enviamos tu reporte en español claro y preparamos el envío de tu pulsera de cristal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedido" class="section">
+      <div class="container order-layout">
+        <div class="order-info">
+          <span class="eyebrow">Paso final</span>
+          <h2>Datos para tu carta BaZi</h2>
+          <p>
+            No usamos horóscopos genéricos. Para calcular tu carta necesitamos tu fecha y ciudad de nacimiento.
+            Si no recuerdas la hora exacta, puedes indicar un rango aproximado.
+          </p>
+          <div id="selected-summary" class="selected-summary">
+            Selecciona un paquete arriba o elige uno aquí abajo para iniciar tu pedido.
+          </div>
+        </div>
+
+        <form id="bazi-form" class="order-form">
+          <div class="form-group">
+            <label for="product-select">Paquete seleccionado</label>
+            <select id="product-select" name="variantId" required>
+              <option value="">Cargando paquetes…</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customer-name">Tu nombre</label>
+              <input id="customer-name" name="name" type="text" placeholder="Ej. Sofía Ramírez" required />
+            </div>
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp (10 dígitos México)</label>
+              <input id="whatsapp" name="whatsapp" type="tel" placeholder="Ej. 55 1234 5678" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="birth-date">Fecha de nacimiento</label>
+              <input id="birth-date" name="birthDate" type="date" required />
+            </div>
+            <div class="form-group">
+              <label for="birth-time">Hora de nacimiento</label>
+              <input id="birth-time" name="birthTime" type="text" placeholder="Ej. 14:30 o 'Mañana / No sé'" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="birth-city">Ciudad y estado de nacimiento</label>
+              <input id="birth-city" name="birthCity" type="text" placeholder="Ej. Ciudad de México, CDMX" required />
+            </div>
+            <div class="form-group">
+              <label for="gender">Género (para ciclos de suerte BaZi)</label>
+              <select id="gender" name="gender" required>
+                <option value="female">Mujer</option>
+                <option value="male">Hombre</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+            Crear carrito y guardar mis datos
+          </button>
+
+          <div id="form-result" class="form-result" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>BuenChi México</strong> · <a href="mailto:hola@buenchi.mx">hola@buenchi.mx</a>
+      </div>
+      <p class="disclaimer">
+        Aviso: Las lecturas BaZi y los cristales naturales se ofrecen únicamente con fines de entretenimiento,
+        reflexión personal y referencia cultural; no sustituyen asesoría médica, psicológica, legal ni financiera.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
